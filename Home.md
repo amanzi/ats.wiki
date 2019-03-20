@@ -9,24 +9,27 @@ Capabilities are largely based on solving various forms of Richards equation cou
 Getting the code
 ----------------
 
-If you just plan on using ATS and think what you want is likely in a recent release, please prefer to use the most recent [release version available here](https://github.com/amanzi/ats-dev/releases).
+If you just plan on using ATS and think what you want is likely in a recent release, please prefer to use the most recent [release version available here](https://github.com/amanzi/ats/releases).
 
-If you instead expect to do new development, please use the developer version and clone the [ats-dev repository](http://github.com/amanzi/ats-dev) using:
+If you instead expect to do new development, please use the developer version and clone the [ats repository](http://github.com/amanzi/ats-dev) using:
 
 ```
-git clone http://github.com/amanzi/ats-dev
+git clone http://github.com/amanzi/ats.git
 ```
-
-NOTE: there is also an ats repository that is currently simply a placeholder for better project pages to come.  Cloning that repository will do you no good!
 
 
 Installation
 ------------
 
-Please see the [INSTALL](https://github.com/amanzi/ats-dev/blob/master/INSTALL) file included in the top level directory of your ATS download, or the [ats-dev wiki](https://github.com/amanzi/ats-dev/wiki).
+Please see the [INSTALL](https://github.com/amanzi/ats/blob/master/INSTALL.md) file included in the top level directory of your ATS download, or the [ats wiki](https://github.com/amanzi/ats/wiki).
 
 
 License and Copyright
 ---------------------
 
-Please see the [LICENSE](https://github.com/amanzi/ats-dev/blob/master/LICENSE) and [COPYRIGHT](https://github.com/amanzi/ats-dev/blob/master/COPYRIGHT) files included in the top level directory of your ATS download.
+Please see the [LICENSE](https://github.com/amanzi/ats/blob/master/LICENSE) and [COPYRIGHT](https://github.com/amanzi/ats/blob/master/COPYRIGHT) files included in the top level directory of your ATS download.
+
+Getting Started
+---------------
+
+See [GettingStarted]
