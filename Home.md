@@ -32,4 +32,4 @@ Please see the [LICENSE](https://github.com/amanzi/ats/blob/master/LICENSE) and 
 Getting Started
 ---------------
 
-See [GettingStarted GettingStarted]
+See [GettingStarted](GettingStarted)
