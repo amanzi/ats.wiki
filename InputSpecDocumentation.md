@@ -1,5 +1,3 @@
-## Input Spec Documentation
-
 The goal of Amanzi-ATS (native) input spec documentation is making maintainability as simple as possible.  Anything more than placing documentation in exactly one location, in the same file as that input spec is used, is likely not to be maintained by developers.  Therefore our goal is the following:
 
 > Any class that uses a `ParameterList` *must* document their use of that list in the corresponding `.hh` file inside a special spec comment block starting with `/*!   ... */` .
