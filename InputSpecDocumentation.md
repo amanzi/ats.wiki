@@ -134,6 +134,10 @@ And further along possible types would look like:
     ``[object-type-mytypeA]``
     * ... parameters in `"mytypeA parameters`" list
 
+A list of such typed objects (e.g. "mesh" or "PKs" lists in "main") looks like:
+
+    * `"PKs`" ``[pk-typed-spec-list]`` List of PKs used in the PK tree
+
 ## Includes
 For classes that inherit from another class, and therefore also use their options, use includes:
 
