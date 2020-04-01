@@ -21,11 +21,15 @@ Developer creates a new evaluator, `MyEvalutor`.  Inside the file, they use a `P
 
     ``[my-evaluator-spec]``                                   <-- give your spec a name, this helps parsers
 
-    * `"alpha`" ``[double]`` **1.0** My parameter :math:`\alpha`  <-- all parameters have * in the first column
-                                                                  <-- valid types are ParameterList types
-                                                                  <-- **1.0** is the default value, or 
-                                                                  <-- **optional** is ok too.  No entry means 
-                                                                  <-- it is required.
+    * `"alpha [Pa^-1]`" ``[double]`` **1.0** My parameter :math:`\alpha`  
+                                                              <-- All parameters have * in the first column.
+                                                              <-- Where possible include units in brackets 
+                                                              <-- in the name.
+                                                              <-- Valid types are ParameterList types, 
+                                                              <-- including Array(...)
+                                                              <-- **1.0** is the default value, or 
+                                                              <-- **optional** is ok too.  No entry means 
+                                                              <-- it is required.
     */
     ... // code
 
@@ -137,3 +141,12 @@ For classes that inherit from another class, and therefore also use their option
 
     * ``[io-event-spec]`` An IOEvent_ object
 
+## Example
+Try to end each spec with an example:
+
+    Example:
+
+    .. code:: xml
+        <ParameterList name="my name">
+          <Parameter name="my parameter [m]" type="double" value="6.0"/>
+        </ParameterList>
