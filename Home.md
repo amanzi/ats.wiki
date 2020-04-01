@@ -1,5 +1,8 @@
 ATS Developer's Page
 ====================
 
-See [GettingStarted](GettingStarted)
+* [Release the code](ReleaseHowTo)
+
+
+Old [GettingStarted](GettingStarted) is more for users -- migrate this to Users Guide
 
