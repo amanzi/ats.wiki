@@ -4,7 +4,7 @@ The goal of Amanzi-ATS (native) input spec documentation is making maintainabili
 
 Beyond that, pulling the spec into a user's guide is fairly simple.  The [input spec documentation](https://amanzi.github.io/ats/input_spec.html) is built in two stages.  First, there is template file which describes the broad layout of the document.  This file is parsed, then formatted using python3's `str.format(**kwargs)` variant.  The dictionary for that formatting is formed by parsing all Amanzi and ATS source, looking for special spec comment blocks, and creating a dictionary whose keys are the filename (or a special spec argument).  This allows straightforward substitution to create a restructured text file which is then parsed via sphinx to generate the above html.
 
-### A simple example
+# A simple example
 
 Developer creates a new evaluator, `MyEvalutor`.  Inside the file, they use a `ParameterList`, and document it as such:
 
@@ -55,7 +55,7 @@ Then, update the documentation:
     make deploy              # this commits the documentation and pushes it to github's gh-pages remote
 
 
-### Documentation syntax
+# Documentation syntax
 
 Work in progress uses this same documentation to create python dictionaries that can be populated in scripts, allowing us to generate input files via python.  If you follow this syntax, your input spec can be generated automatically.  Please do!
 
@@ -71,7 +71,7 @@ Note that indentation is finicky.  Multi-line descriptions look like this:
 
 Also valid are the following constructs:
 
-**Either...or but not both:**
+## Either...or but not both
 
     ONE OF
 
@@ -87,7 +87,7 @@ Also valid are the following constructs:
 
     END
 
-**Evaluators**
+## Evaluators
 
 Including a list of evaluator dependencies allows us to check things dynamically while creating the input file.
 
@@ -95,7 +95,7 @@ Including a list of evaluator dependencies allows us to check things dynamically
     - `"dependency1`"
     - `"dependency2`"
 
-**Valid options**
+## Valid options
 
 Include a list of valid options when the type is string and there are only a few working choices.  This allows the python parser to error if another string is provided.
 
@@ -108,7 +108,7 @@ Include a list of valid options when the type is string and there are only a few
       - `"diagonal tensor`" Requires dim values: {xx, yy} or {xx, yy, zz}
       - `"full tensor`". (Note symmetry is required.)  Either {xx, yy, xy} or {xx,yy,zz,xy,xz,yz}.
 
-**Typed lists**
+## Typed lists
 
 Often we use the construct that looks like:
 
@@ -129,4 +129,11 @@ And further along possible types would look like:
 
     ``[object-type-mytypeA]``
     * ... parameters in `"mytypeA parameters`" list
+
+## Includes
+For classes that inherit from another class, and therefore also use their options, use includes:
+
+    INCLUDES:
+
+    * ``[io-event-spec]`` An IOEvent_ object
 
