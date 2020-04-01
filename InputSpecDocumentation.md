@@ -150,7 +150,7 @@ Try to end each spec with an example:
 
     Example:
 
-    .. code:: xml
+    .. code-block:: xml
         <ParameterList name="my name">
           <Parameter name="my parameter [m]" type="double" value="6.0"/>
         </ParameterList>
