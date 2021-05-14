@@ -6,7 +6,7 @@ How to:
 * [Release the code](ReleaseHowTo)
 * [Use the Docker Container and CI](DockerAndCI)
 * [Develop tests and their usage](https://github.com/amanzi/ats-regression-tests/blob/master/README.md)
-* [Develop new demo problems](Demos)
+* [Develop new demo problems](https://github.com/amanzi/ats-demos/blob/master/README.md)
 * [Document the input spec](InputSpecDocumentation)
 * [Format the code via ClangFormat](ClangFormat)
 
