@@ -4,7 +4,7 @@
 
 Docker images are automatically created for each branch of both Amanzi and ATS, and stored at DockerHub under the group [metsi](https://hub.docker.com/u/metsi).  
 
-They can be run as an ATS executable (without building Amanzi or TPLs).  **UPDATE THESE INSTRUCTIONS**
+They can be run as an ATS executable (without building Amanzi or TPLs).  **UPDATE THESE INSTRUCTIONS -- Can we run this executable with an xml in the host machine's drive?**
 
     docker run --rm meets/ats:<BRANCH>-<SHORTHASH> ats --version
 
