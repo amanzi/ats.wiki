@@ -19,9 +19,9 @@ Developer creates a new evaluator, `MyEvalutor`.  Inside the file, they use a `P
     .. math::                                                 <-- use math!  This is sphinx rst
         my\_answer = \alpha * p
 
-    ``[my-evaluator-spec]``                                   <-- give your spec a name, this helps parsers
-
-    * `"alpha [Pa^-1]`" ``[double]`` **1.0** My parameter :math:`\alpha`  
+    .. _my-evaluator-spec:                                    <-- give your spec a name, used in templates
+    .. admonition:: my-evaluator-spec                         <-- makes your input spec pretty in the documentation
+        * `"alpha [Pa^-1]`" ``[double]`` **1.0** My parameter :math:`\alpha`  
                                                               <-- All parameters have * in the first column.
                                                               <-- Where possible include units in brackets 
                                                               <-- in the name.
@@ -95,7 +95,7 @@ Also valid are the following constructs:
 
 Including a list of evaluator dependencies allows us to check things dynamically while creating the input file.
 
-    EVALUATORS:
+    KEYS:
     - `"dependency1`"
     - `"dependency2`"
 
