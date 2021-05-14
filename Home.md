@@ -2,6 +2,8 @@ ATS Developer's Page
 ====================
 
 * [Release the code](ReleaseHowTo)
+* [Test development and usage](RegressionTests)
+* [Demo development and usage](Demos)
 * [Documenting the input spec](InputSpecDocumentation)
 
 
