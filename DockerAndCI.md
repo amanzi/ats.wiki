@@ -16,15 +16,13 @@ and you should see output like,
 
 Docker will download the image from dockerhub.com if you don't have it stored locally already.
 
-### Running tests and demos directly
+### Running tests and demos locally with _docker run_
 
+To run the tests and demos with the Docker image, using the input files on your local system, and post process or plot with your own scripts, you don't need the ATS Source code. 
 
+#### Getting the ATS demos source
 
-To run the tests and demos directly with the Docker image and post process or plot with your own scripts, you don't need the ATS Source code. 
-
-#### Getting the ATS demos 
-
-To obtain the ATS demos using git, 
+To obtain the ATS demos we recommend using git, 
 
     cd <YOUR_PATH_TO_CODES>
     git clone https://github.com/amanzi/ats-demos ats-demos-1.1
@@ -51,11 +49,11 @@ If we define a few environment variables the use of these options in the _docker
 
 leads to a command like,
 
-   docker run --rm -v $HOST_MNT:$CONT_MNT:delegated -w $CONT_PWD metsi/ats:ats-1.1-latest ats --xml_file=<XML_INPUT_FILE>
+    docker run --rm -v $HOST_MNT:$CONT_MNT:delegated -w $CONT_PWD metsi/ats:ats-1.1-latest ats --xml_file=<XML_INPUT_FILE>
 
 To run in parallel with mpirun the command would be,
 
-   docker run --rm -v $HOST_MNT:$CONT_MNT:delegated -w $CONT_PWD metsi/ats:ats-1.1-latest mpirun -n 4 ats --xml_file=<XML_INPUT_FILE>
+    docker run --rm -v $HOST_MNT:$CONT_MNT:delegated -w $CONT_PWD metsi/ats:ats-1.1-latest mpirun -n 4 ats --xml_file=<XML_INPUT_FILE>
 
 To use this approach to run a subsurface infiltration problem (a single column, with Richards model), you would take the following steps:
 ```
@@ -86,7 +84,7 @@ CONT_PWD=/home/amanzi_user/work
 mkdir infiltration_limited1
 docker run --rm -v $HOST_MNT:$CONT_MNT:delegated -w $CONT_PWD metsi/ats:ats-1.1-latest /bin/bash -c "cd infiltration_limited1; mpirun -n 2 ats --xml_file=../infiltration_limited1.xml"
 ```
-**Note:***
+**Note:**
 * We set the HOST_MNT at the highest level in the directory structure that the simulation needed access to (in this case <path-to-ats-demos-repo>/04_integrated_hydrology
 * We executed ats inside a bash shell so we could change directories in the docker image, thereby ensuring references like ../data/<mesh_file_name>, which are in the input file, are correct and can be accessed in the simulation.
 
