@@ -1,3 +1,8 @@
+ATS Short Course
+================
+
+* [First ATS Short Course, Sept 1 & 2, 2021](ShortCourseSept2021)
+
 ATS Developer's Page
 ====================
 
