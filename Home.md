@@ -1,3 +1,8 @@
+Frequently Asked Questions
+==========================
+* [Frequently Asked Questions](FAQs)
+
+
 ATS Short Course
 ================
 
