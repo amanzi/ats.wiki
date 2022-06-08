@@ -9,3 +9,6 @@ Our goals in this are to:
 3. Ensure sufficient traceability so that a different user could execute a similar experiment on their own data, enabling the community to build on previous efforts.
 4. Do so in a sufficiently standardized way across the ATS user community to limit the difficulty of doing #2 or #3.
 
+
+NOTE: this is a Work in Progress!
+
