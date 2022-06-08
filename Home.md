@@ -1,7 +1,7 @@
 Frequently Asked Questions
 ==========================
 * [Frequently Asked Questions](FAQs)
-
+* [How to set up an ATS model-data archive](DataArchive)
 
 ATS Short Course
 ================
