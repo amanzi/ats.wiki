@@ -2,7 +2,7 @@ Frequently Asked Questions
 ==========================
 * [Frequently Asked Questions](FAQs)
 * [How to set up an ATS model-data archive](DataArchive)
-* [How to run Demos and Tests to get started with your own ATS simulations] (RunningDemosAndTests)
+* [How to run Demos and Tests to get started with your own ATS simulations](RunningDemosAndTests)
 
 ATS Short Course
 ================
