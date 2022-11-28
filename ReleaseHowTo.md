@@ -1,11 +1,7 @@
 ## Notes on how to Release
 
 
-1. Cut a branch:
-    - `git checkout -b amanzi-1.0`
-    - `git push --set-upstream origin ats-1.0`
-
-2. Update documentation:
+1. Update documentation:
     - `cd $ATS_SRC_DIR/docs/documentation`
     - Build the rst for input_spec: `make input_spec`
     - Increment input_spec: 
@@ -20,6 +16,10 @@
     - Build html: `make html`
     - Check to make sure things look ok: `open build/html/index.html`
     - deploy: `make deploy`
+
+2. Cut a branch:
+    - `git checkout -b amanzi-X.Y`
+    - `git push --set-upstream origin ats-X.Y`
 
 3. Go to github [Releases](https://github.com/amanzi/ats/releases) and “draft a new release”
     - Tag = `ats-X.Y.Z`
