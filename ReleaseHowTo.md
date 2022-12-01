@@ -29,6 +29,6 @@
 
 4. On master, create a tag amanzi-X.Y-dev 
     ```
-    git tag -a ats-X.Y-dev -m “tag for development beyond version X.Y”
-    git push origin ats-X.Y-dev
+    git tag -a ats-X.{Y+1}-dev -m “tag for development beyond version X.Y”
+    git push origin ats-X.{Y+1}-dev
     ```
