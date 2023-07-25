@@ -19,7 +19,7 @@ How to:
 * [Develop tests and their usage](https://github.com/amanzi/ats-regression-tests/blob/master/README.md)
 * [Develop new demo problems](https://github.com/amanzi/ats-demos/blob/master/README.rst)
 * [Document the input spec](InputSpecDocumentation)
-* [Format the code via ClangFormat](ClangFormat)
+* [Code formatting and Style Guide](StyleGuide)
 * [Release the code](ReleaseHowTo)
 
 
