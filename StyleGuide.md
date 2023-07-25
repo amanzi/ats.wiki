@@ -25,7 +25,7 @@ Note that not all of these are followed in the existing code, and these are not 
 * Enums should be enum classes, and should be named with `_kind`.  E.g. `Entity_kind`, `Parallel_kind`, etc.  
    * a `std::string to_string(Entity_kind)` function should be provided in the same namespace
    * and a `Entity_kind createEntityKind(const std::string& name)` function should also be provided
-* Functions (member and nonmember) should be spelled in `lowerCamelCase()`, and should always be a verb, e.g. `getMyThing()` and `doSomethingImportant()`.
+* Functions (member and nonmember) should be spelled in `lowerCamelCase()`, and should always be a verb, e.g. `getMyThing()` and `doSomethingImportant()`.  This convention is quite new, and is not followed by most of the code.  Prefer to match what is there, unless you are refactoring a big part of the code, then fix it.
 * variables should be named lower case with underscores, e.g. `my_mesh` or `surface_mesh` or `my_member_variable`
 * Private/protected variables and functions should include a trailing underscore.  E.g. `getMyPrivateThing_()` or `my_mesh_`
 * Files should almost always be named the same thing as the class they implement.
