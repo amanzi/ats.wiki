@@ -14,12 +14,13 @@ ATS Developer's Page
 
 How to:
 
-* [Release the code](ReleaseHowTo)
+* [Use git/github and contribute changes](GitBestPractices)
 * [Use the Docker Container and CI](DockerAndCI)
 * [Develop tests and their usage](https://github.com/amanzi/ats-regression-tests/blob/master/README.md)
 * [Develop new demo problems](https://github.com/amanzi/ats-demos/blob/master/README.rst)
 * [Document the input spec](InputSpecDocumentation)
 * [Format the code via ClangFormat](ClangFormat)
+* [Release the code](ReleaseHowTo)
 
 
 The old [GettingStarted](GettingStarted) is more for users -- migrate this to Users Guide
