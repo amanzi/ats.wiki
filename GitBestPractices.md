@@ -15,7 +15,7 @@ To contribute any change to the code, please follow the following best practices
 * [Make an issue](https://github.com/amanzi/ats/issues/new/choose) to describe your development goal.  Solicit feedback on that issue if you would like help or advice.
 * If the problem is a bug, add or modify an existing test to show the buggy behavior.  If it is a new feature, add a new test that will use the new feature (see [ats-regression-tests](https://github.com/amanzi/ats-regression-tests/blob/master/README.md) ).
 * Commit and push early and often to your branch.  It is OK if intermediate commits do not pass tests!
-* Do not merge from master or other branches into your branch.  Instead, rebase your branch onto master or that branch ([see below](Rebasing)).
+* Do not merge from master or other branches into your branch.  Instead, rebase your branch onto master or that branch (see below).
 * Run the tests on your local machine to confirm that they pass.
   
 ## Open a Pull Request
@@ -29,5 +29,12 @@ To contribute any change to the code, please follow the following best practices
 
 All pull requests should be merged via "Squash and Rebase".  This ensures that all commits on master pass tests.  If there is a conflict, the developer should manually squash and rebase.  The easiest way to do this is:
 
-1. Squash your commits: `git rebase --keep-base -I master`
+1. Squash your commits: `git rebase --keep-base -i master`. This is an interactive rebase, so it will open the rebase in a text editor, where you will want to squash all but the first commit.  Assorted ways to do this are [described here](https://stackoverflow.com/questions/19713861/git-rebase-editor-something-other-than-vim-for-easier-squashing).
+2. Rebase onto master (or another branch): `git rebase master`. 
+3. Upon rebasing, you'll have to force your push, because you have changed the history of your branch: `git push -f`
+4. Now you can re-ask the maintainer to accept your PR.
+
+During either rebase, you may have to fix conflicts.  Conflicts here will be places where the developer and master have both changed lines of code.  Mergetools can help a lot here.
+
+
 
