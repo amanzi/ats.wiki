@@ -33,7 +33,7 @@ Developer creates a new evaluator, `MyEvalutor`.  Inside the file, they use a `P
     */
     ... // code
 
-Then, the developer edits the [Native Spec template file](https://github.com/amanzi/ats/blob/master/docs/documentation/source/input_spec/ATSNativeSpec_dev.rst.in) and adds the lines:
+Then, the developer edits the [Native Spec template file](https://github.com/amanzi/ats/blob/master/docs/documentation/source/input_spec/) and adds the lines:
 
     My Evaluator
     ------------
@@ -154,3 +154,14 @@ Try to end each spec with an example:
         <ParameterList name="my name">
           <Parameter name="my parameter [m]" type="double" value="6.0"/>
         </ParameterList>
+
+# Build the documentation
+Building the documentation requires a python with sphinx and a few different sphinx extensions.  Then, one can:
+
+```
+cd $ATS_SRC_DIR/docs/documentation
+make
+# locally check that $ATS_SRC_DIR/docs/documentation/build/html looks right
+make deploy_master
+make deploy
+# visit https://amanzi.github.io/ats/master/ to see your changes (may take a minute)
