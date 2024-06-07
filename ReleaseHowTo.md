@@ -1,34 +1,44 @@
 ## Notes on how to Release
 
+Note, this assumes one starts on master branch and is releasing a new *major* branch, X.Y.
 
-1. Update documentation:
-    - `cd $ATS_SRC_DIR/docs/documentation`
+1. Add and commit new versions file on master:
+    - edit docs/documentation/source/_static/versions.json
+    - change the version of the "stable" branch
+    - add a new entry, after stable, to provide the previously-stable version:
+
+      ```
+        {
+            "version": "X.(Y-1)",
+            "url": "https://amanzi.github.io/ats/vX.(Y-1)/"
+        }
+      ```
+    - `git add docs/documentation/source/_static/versions.json`
+    - `git commit -m 'update versions'; git push`
+
+2. Clear out old, stable documentation:
+    - `cd docs/documentation/deploy/html`
+    - `mv stable vX.(Y-1)`
+
+3. Rebuild documentation:
+    - `cd ../../`
     - Build the rst for input_spec: `make input_spec`
-    - Increment input_spec: 
-        ```
-        cd source/input_spec
-        cp ATSNativeSpec_dev.rst.in ATSNativeSpec_X_Y.rst.in
-        cp ATSNativeSpec_dev.rst ATSNativeSpec_X_Y.rst
-        git add ATSNativeSpec_X_Y.rst.in ATSNativeSpec_X_Y.rst```
-    - Increment frontmatter:
-        - make sure `source/input_spec.rst` has the right version numbers
-        - update `source/conf.py` with the right version numbers
-        - update title in `source/input_spec/ATSNativeSpec_X_Y.rst` and `source/input_spec/ATSNativeSpec_X_Y.rst.in`
     - Build html: `make html`
-    - Check to make sure things look ok: `open build/html/index.html`.  If not, edit source or ATSNativeSpec_dev.rst.in and repeat step 1.
-    - deploy: `make deploy`
+    - Look for error messages, missing template parameters, etc, in the output.
+    - Check to make sure things look ok: `open build/html/index.html`.  If not, edit source and repeat.
 
-2. Cut a branch:
-    - `git checkout -b ats-X.Y`
-    - `git push --set-upstream origin ats-X.Y`
+2. Deploy:
+    - `make deploy_master`
+    - `cp -r deploy/html/master deploy/html/stable`
+    - `make deploy`
 
-3. Go to github [Releases](https://github.com/amanzi/ats/releases) and “draft a new release”
-    - Tag = `ats-X.Y.Z`
+3. Cut a branch on each of ATS, ats-demos, and ats-regression-tests, e.g.:
+    - `git tag ats-demos-X.(Y+1)-dev`
+    - `git push --tags`
+    - `git checkout -b ats-demos-X.Y`
+    - `git push --set-upstream origin ats-demos-X.Y`
+
+4. Go to github [Releases](https://github.com/amanzi/ats/releases) and “draft a new release”
+    - Tag = `ats-X.Y.0`
     - @target branch = `ats-X.Y`
-    - release name = `ATS Release X.Y.Z`
-
-4. On master, create a tag amanzi-X.Y-dev 
-    ```
-    git tag -a ats-X.{Y+1}-dev -m “tag for development beyond version X.Y”
-    git push origin ats-X.{Y+1}-dev
-    ```
+    - release name = `ATS Release X.Y.0`
