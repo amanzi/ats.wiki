@@ -49,11 +49,11 @@ If we define a few environment variables the use of these options in the _docker
 
 leads to a command like,
 
-    docker run --rm -v $HOST_MNT:$CONT_MNT:delegated -w $CONT_PWD metsi/ats:ats-1.5-latest ats --xml_file=<XML_INPUT_FILE>
+    docker run --rm -v $HOST_MNT:$CONT_MNT:cached -w $CONT_PWD metsi/ats:ats-1.5-latest ats --xml_file=<XML_INPUT_FILE>
 
 To run in parallel with mpirun the command would be,
 
-    docker run --rm -v $HOST_MNT:$CONT_MNT:delegated -w $CONT_PWD metsi/ats:ats-1.5-latest mpirun -n 4 ats --xml_file=<XML_INPUT_FILE>
+    docker run --rm -v $HOST_MNT:$CONT_MNT:cached -w $CONT_PWD metsi/ats:ats-1.5-latest mpirun -n 4 ats --xml_file=<XML_INPUT_FILE>
 
 To use this approach to run a subsurface infiltration problem (a single column, with Richards model), you would take the following steps:
 ```
@@ -64,7 +64,7 @@ cd <path-to-ats-demos-repo>/02_richards
 HOST_MNT=`pwd -P`
 CONT_MNT=/home/amanzi_user/work
 CONT_PWD=/home/amanzi_user/work
-docker run --rm -v $HOST_MNT:$CONT_MNT:delegated -w $CONT_PWD metsi/ats:ats-1.5-latest ats --xml_file=infiltration.xml
+docker run --rm -v $HOST_MNT:$CONT_MNT:cached -w $CONT_PWD metsi/ats:ats-1.5-latest ats --xml_file=infiltration.xml
 
 ## Run your script in the test location ##
 sh ../run-ats-docker.sh
@@ -92,7 +92,7 @@ HOST_MNT=`pwd -P`
 CONT_MNT=/home/amanzi_user/work
 CONT_PWD=/home/amanzi_user/work
 mkdir infiltration_limited1
-docker run --rm -v $HOST_MNT:$CONT_MNT:delegated -w $CONT_PWD metsi/ats:ats-1.5-latest /bin/bash -c "cd infiltration_limited1; mpirun -n 2 ats --xml_file=../infiltration_limited1.xml"
+docker run --rm -v $HOST_MNT:$CONT_MNT:cached -w $CONT_PWD metsi/ats:ats-1.5-latest /bin/bash -c "cd infiltration_limited1; mpirun -n 2 ats --xml_file=../infiltration_limited1.xml"
 
 ## Run your script in the test location ##
 sh ../run-ats-docker.sh
@@ -108,7 +108,7 @@ To use the python scripts included with the tests and demos you need the ATS sou
 
 #### Getting the ATS source code with Git
 
-To obtain the ATS 1.1 release source using git,
+To obtain the ATS 1.5 release source using git,
 
 ```
 ## Move to your code location ##
