@@ -6,38 +6,39 @@ Beyond that, pulling the spec into a user's guide is fairly simple.  The [input 
 
 # A simple example
 
-Developer creates a new evaluator, `MyEvalutor`.  Inside the file, they use a `ParameterList`, and document it as such:
+Developer creates a new evaluator, `MyScienceEvalutor`.  Inside the file, they use a `ParameterList`, and document it as such:
 
     /*
       Copyright, etc
       Author: Developer (developer@ornl.gov)
     */
-    //! An evaluator for doing my special science.            <-- note this is a special one-line comment
     /*!                                                       <-- note the special block comment
-    MyEvaluator solves all the cool science one could need.
+    My Science Evaluator solves all the cool science one could need.
 
     .. math::                                                 <-- use math!  This is sphinx rst
-        my\_answer = \alpha * p
+        my\_science = \alpha * p
 
-    .. _my-evaluator-spec:                                    <-- give your spec a name, used in templates
-    .. admonition:: my-evaluator-spec                         <-- makes your input spec pretty in the documentation
-        * `"alpha [Pa^-1]`" ``[double]`` **1.0** My parameter :math:`\alpha`  
-                                                              <-- All parameters have * in the first column.
-                                                              <-- Where possible include units in brackets 
-                                                              <-- in the name.
-                                                              <-- Valid types are ParameterList types, 
-                                                              <-- including Array(...)
-                                                              <-- **1.0** is the default value, or 
-                                                              <-- **optional** is ok too.  No entry means 
-                                                              <-- it is required.
+    .. _evaluator-my-science-spec:                            <-- give your spec a name, used in templates.  PKs should 
+                                                                  start with pk-, evaluators with evaluator-, models 
+                                                                  with their model name e.g. wrm-
+    .. admonition:: evaluator-my-science-spec                 <-- makes your input spec pretty in the documentation
+
+       * `"alpha [Pa^-1]`" ``[double]`` **1.0** My parameter  <-- All parameters have * in the first column.
+         :math:`\alpha`                                           Where possible include units in brackets 
+                                                                  in the name.  3 spaces before the *, 2 more for trailing 
+                                                                  indent (standard for RST).
+                                                                  Valid types are ParameterList types, 
+                                                                  including Array(...), or other `-spec` objects for sublists
+                                                                  **1.0** is the default value, or **optional** is ok too.
+                                                                  No entry means it is required.
     */
     ... // code
 
 Then, the developer edits the [Native Spec template file](https://github.com/amanzi/ats/blob/master/docs/documentation/source/input_spec/) and adds the lines:
 
-    My Evaluator
-    ------------
-    { MyEvaluator }
+    My Science Evaluator
+    --------------------
+    { MyScienceEvaluator }
 
 to the list of evaluators, in some useful subsection, with the appropriate level heading character (e.g. the same as those at the same level in the table of contents).
 
@@ -67,10 +68,10 @@ Work in progress uses this same documentation to create python dictionaries that
 
 Note that indentation is finicky.  Multi-line descriptions look like this:
 
-    * `"parameter-name`" ``[type]`` **optional,default value** This is a 
-      long long description on two lines, with exactly two spaces starting
-      all other lines past the first
-    * `"another-parameter`" ``[type]`` Can go on the following line though.
+   * `"parameter-name`" ``[type]`` **optional,default value** This is a 
+     long long description on two lines, with exactly two spaces starting
+     all other lines past the first
+   * `"another-parameter`" ``[type]`` Can go on the following line though.
     
 
 Also valid are the following constructs:
@@ -96,6 +97,7 @@ Also valid are the following constructs:
 Including a list of evaluator dependencies allows us to check things dynamically while creating the input file.
 
     KEYS:
+
     - `"dependency1`"
     - `"dependency2`"
 
