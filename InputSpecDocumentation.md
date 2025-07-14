@@ -54,6 +54,8 @@ Then, the developer edits the [Native Spec template file](https://github.com/ama
 
 to the list of evaluators, in some useful subsection, with the appropriate level heading character (e.g. the same as those at the same level in the table of contents).  Note that the quantity in the braces is the filename (minus the .hh part).
 
+# Build the Documentation
+
 First, you must check out the documentation -- this creates a [git linked working tree](https://git-scm.com/docs/git-worktree) within your branch, that is simply "another branch of the same repository checked out in a subdirectory."  Do this only once for each new clone of the code.  It simply checks out the `gh-pages` branch and puts them at `docs/documentation/build` to make thing easier to work with sphinx:
 
     cd docs/documentation
