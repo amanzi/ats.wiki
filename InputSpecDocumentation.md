@@ -18,9 +18,14 @@ Developer creates a new evaluator, `MyScienceEvalutor`.  Inside the file, they u
     .. math::                                                 <-- use math!  This is sphinx rst
         my\_science = \alpha * p
 
+    `"evaluator type`" = `"my science`"                       <-- this name should be the same as what you "register" the 
+                                                                  evaluator in the _reg.hh file
+
     .. _evaluator-my-science-spec:                            <-- give your spec a name, used in templates.  PKs should 
                                                                   start with pk-, evaluators with evaluator-, models 
-                                                                  with their model name e.g. wrm-
+                                                                  with their model name e.g. wrm-.  Then the registered 
+                                                                  name, e.g. evaluator type above (no spaces, only hyphens 
+                                                                  here), followed by -spec
     .. admonition:: evaluator-my-science-spec                 <-- makes your input spec pretty in the documentation
 
        * `"alpha [Pa^-1]`" ``[double]`` **1.0** My parameter  <-- All parameters have * in the first column.
@@ -31,6 +36,13 @@ Developer creates a new evaluator, `MyScienceEvalutor`.  Inside the file, they u
                                                                   including Array(...), or other `-spec` objects for sublists
                                                                   **1.0** is the default value, or **optional** is ok too.
                                                                   No entry means it is required.
+
+       DEPENDENCIES
+       - `"my science dependency`" **DOMAIN-my_sci_dep**      <-- in a separate list, still in the "admonition", list out all
+                                                                  depedency keys, and their default.  E.g. this would partner
+                                                                  with code in your evaluator:
+                                                                     dep_key_ = readKey(plist_, domain, "my science dependency", "my_sci_dep");
+
     */
     ... // code
 
@@ -40,7 +52,7 @@ Then, the developer edits the [Native Spec template file](https://github.com/ama
     --------------------
     { MyScienceEvaluator }
 
-to the list of evaluators, in some useful subsection, with the appropriate level heading character (e.g. the same as those at the same level in the table of contents).
+to the list of evaluators, in some useful subsection, with the appropriate level heading character (e.g. the same as those at the same level in the table of contents).  Note that the quantity in the braces is the filename (minus the .hh part).
 
 First, you must check out the documentation -- this creates a [git linked working tree](https://git-scm.com/docs/git-worktree) within your branch, that is simply "another branch of the same repository checked out in a subdirectory."  Do this only once for each new clone of the code.  It simply checks out the `gh-pages` branch and puts them at `docs/documentation/build` to make thing easier to work with sphinx:
 
@@ -58,6 +70,11 @@ Then, update the documentation:
     #   docs/documentation/build/html/index.html  
     # Did it work?  Is it pretty?
     make deploy              # this commits the documentation and pushes it to github's gh-pages remote
+
+
+Note that to run `make html` make require a conda environment with the following packages:
+`conda create -n ats-docs -c conda-forge sphinx sphinxcontrib-jquery pydata-sphinx-theme myst-nb numpy matplotlib h5py
+
 
 
 # Documentation syntax
@@ -156,14 +173,3 @@ Try to end each spec with an example:
         <ParameterList name="my name">
           <Parameter name="my parameter [m]" type="double" value="6.0"/>
         </ParameterList>
-
-# Build the documentation
-Building the documentation requires a python with sphinx and a few different sphinx extensions.  Then, one can:
-
-```
-cd $ATS_SRC_DIR/docs/documentation
-make
-# locally check that $ATS_SRC_DIR/docs/documentation/build/html looks right
-make deploy_master
-make deploy
-# visit https://amanzi.github.io/ats/master/ to see your changes (may take a minute)
