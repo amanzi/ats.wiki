@@ -75,7 +75,8 @@ Then, update the documentation:
 
 
 Note that to run `make html` make require a conda environment with the following packages:
-`conda create -n ats-docs -c conda-forge sphinx sphinxcontrib-jquery pydata-sphinx-theme myst-nb numpy matplotlib h5py
+
+    conda create -n ats-docs -c conda-forge sphinx sphinxcontrib-jquery pydata-sphinx-theme myst-nb numpy matplotlib h5py
 
 
 
