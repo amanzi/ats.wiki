@@ -65,7 +65,7 @@ First, you must check out the documentation -- this creates a [git linked workin
 Then, update the documentation:
 
     cd docs/documentation
-    make input_file          # This runs the python parser which fills ATSNativeSpec_dev.rst.in to 
+    make input_spec          # This runs the python parser which fills ATSNativeSpec_dev.rst.in to 
                              # generate ATSNativeSpec_dev.rst
     make html                # This runs sphinx to create docs/documentation/
     # Manually inspect the documentation by pointing your browser to your file system and looking at 
