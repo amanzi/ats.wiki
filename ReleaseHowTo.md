@@ -18,7 +18,7 @@ Note, this assumes one starts on master branch and is releasing a new *major* br
 
 2. Clear out old, stable documentation:
     - `cd docs/documentation/deploy/html`
-    - `mv stable vX.(Y-1)`
+    - `git mv stable vX.(Y-1)`
 
 3. Rebuild documentation:
     - `cd ../../`
