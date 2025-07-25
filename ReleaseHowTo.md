@@ -29,7 +29,7 @@ Note, this assumes one starts on master branch and is releasing a new *major* br
 
 4. Deploy:
     - `make deploy_master`
-    - `cp -r deploy/html/master deploy/html/stable`
+    - `cp -r deploy/html/dev deploy/html/stable`
     - `make deploy`
 
 5. Cut a branch on each of ATS, ats-demos, and ats-regression-tests, e.g.:
