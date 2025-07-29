@@ -3,6 +3,8 @@
 Note, this assumes one starts on master branch and is releasing a new *major* branch, X.Y.
 
 1. Add and commit new versions file on master:
+    - move input converters around: `git mv tools/input_converters/xml-X.{Y-1}-X.Y.py`
+
     - edit docs/documentation/source/_static/versions.json
         - change the version of the "stable" branch
         - add a new entry, after stable, to provide the previously-stable version:
